@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-serif: "Fraunces", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    color: #141824;
+    background: linear-gradient(120deg, #e8f6ff, #ffeaf5, #e9fff2, #fff6e0);
+    background-size: 350% 350%;
+    animation: ppLiveLightBg 12s ease-in-out infinite;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ppLiveLightBg {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes ppBlobDrift {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(28px, -24px) scale(1.14);
+  }
+  100% {
+    transform: translate(-18px, 20px) scale(0.95);
+  }
+}
+
+@keyframes ppLetterAssemble {
+  0% {
+    opacity: 0;
+    transform: translate(var(--sx), var(--sy)) rotate(var(--sr)) scale(0.45);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(0px, 0px) rotate(0deg) scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0px, 0px) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes ppBarHue {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes ppLogoStageMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes ppSpinAura {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ppTextShimmer {
+  to {
+    background-position: 250% center;
+  }
+}
+
+@keyframes ppLogoFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+  }
+}
+
+.pp-blob-1 {
+  background: radial-gradient(circle, #7dd3fc, #c4b5fd);
+  animation: ppBlobDrift 9s ease-in-out infinite alternate;
+}
+
+.pp-blob-2 {
+  background: radial-gradient(circle, #f9a8d4, #fde047);
+  animation: ppBlobDrift 11s ease-in-out infinite alternate;
+}
+
+.pp-blob-3 {
+  background: radial-gradient(circle, #6ee7b7, #93c5fd);
+  animation: ppBlobDrift 8s ease-in-out infinite alternate;
+}
+
+.pp-start-stage {
+  background: linear-gradient(135deg, #dff3ff, #ffe4f1, #e2ffef, #fff3d6);
+  background-size: 320% 320%;
+  animation: ppLiveLightBg 8s ease infinite;
+}
+
+.pp-fly-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translate(var(--sx, 0px), var(--sy, -140px)) rotate(var(--sr, 45deg)) scale(0.45);
+  animation: ppLetterAssemble 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--delay, 0s);
+  text-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.pp-fill-bar {
+  background: linear-gradient(90deg, #ec4899, #f97316, #10b981, #3b82f6, #8b5cf6);
+  background-size: 200% 100%;
+  animation: ppBarHue 2.5s linear infinite;
+}
+
+.pp-logo-stage {
+  background: linear-gradient(125deg, #ffd6ea, #d8f3ff, #d9ffe8, #fff0c4, #eadcff);
+  background-size: 320% 320%;
+  animation: ppLogoStageMove 7s ease infinite;
+}
+
+.pp-logo-stage::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 42, 133, 0.22),
+    rgba(255, 165, 0, 0.22),
+    rgba(16, 185, 129, 0.22),
+    rgba(59, 130, 246, 0.22),
+    rgba(168, 85, 247, 0.22),
+    rgba(255, 42, 133, 0.22)
+  );
+  animation: ppSpinAura 8s linear infinite;
+  z-index: 0;
+}
+
+.pp-home-logo-text {
+  background: linear-gradient(
+    90deg,
+    #e11d48,
+    #ea580c,
+    #ca8a04,
+    #059669,
+    #2563eb,
+    #7c3aed,
+    #e11d48
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ppTextShimmer 3.2s linear infinite, ppLogoFloat 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "PixelPeak",
+  "description": "HD & 4K mobile wallpapers with 7-day trial, UPI monthly plan with AI payment verification, single-use gift codes, and admin controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
